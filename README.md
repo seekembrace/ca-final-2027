@@ -1,16 +1,17 @@
 # Studyroom · CA Final November 2027
 
-[Open the dashboard](https://seekembrace.github.io/ca-final-2027/) · [Monthly plan](https://seekembrace.github.io/ca-final-2027/#plan) · [Review calculator](https://seekembrace.github.io/ca-final-2027/#revision) · [Handbook](https://seekembrace.github.io/ca-final-2027/#handbook)
+[Timetable](https://seekembrace.github.io/ca-final-2027/) · [Timeline](https://seekembrace.github.io/ca-final-2027/#timeline) · [Daily routine](https://seekembrace.github.io/ca-final-2027/#routine) · [Dashboard](https://seekembrace.github.io/ca-final-2027/dashboard.html) · [Revision calculator](https://seekembrace.github.io/ca-final-2027/dashboard.html#revision)
 
-This is a personal study plan. The first coverage targets follow Version 3.5, from 8 January through 30 June. Version 4.1 covers revision and mock practice from July through October. Practice dates and score targets are planning assumptions. Check the applicable ICAI timetable separately.
+First coverage runs from 8 January through 30 June 2027. The study target is 10h 45m on Sunday through Friday, with Saturday open. The 149 scheduled days provide 1,601h 45m. The July to October revision plan is provisional.
 
-## Using the dashboard
+## Using Studyroom
 
-- Switch between recorded hours, playback hours and estimated lecture counts. Toggle subjects and select a month to inspect its workload.
-- Pick a month in Time allocation. Select a ring segment or legend item for its hours and share.
-- Enter a chapter completion date in Revision to see reviews from day 0 to day 90.
-- Use Log study once per subject. Enter original lecture duration separately from actual study time. Include testing and evaluation in the actual time.
-- Open My log to edit entries and download a JSON backup. Restore replaces the entries in that browser after confirmation.
+- Select a date to see the four sessions, adjust evening homework and add notes. Choose Resume to find the first unfinished study day.
+- Tick study sessions to update the monthly Watched column. It groups completed lectures by scheduled month. Practice and evening sessions do not add lectures.
+- The 427 scheduled items include 68 Audit entries, 94 AFM video parts from 81 teaching days, 110 FR, 90 DT and 65 IDT lectures. Two earlier Audit entries are already complete. The AFM index excludes two outstanding theory topics and optional foundation lectures.
+- Playback speed changes viewing estimates and capacity warnings. Subject targets stay fixed. Individual durations outside AFM are estimates.
+- The dashboard shows the baseline at 1.5×. My log tracks actual hours, pages and tests separately from the timetable checklist.
+- Tools exports the timetable backup. My log has a separate backup for study entries. Use both to transfer progress. Restore replaces the corresponding browser data after confirmation.
 
 ## Storage and offline use
 
