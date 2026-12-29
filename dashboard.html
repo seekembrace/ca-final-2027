@@ -103,9 +103,9 @@ option{color:var(--ink);background:#fff}
 @media(max-width:1240px){
   :root{--top:98px}
   .topbar{flex-wrap:wrap;padding:10px 0 0;min-height:0;gap:8px}
-  .mainnav{order:3;width:calc(100% + 6vw);margin-inline:-3vw;padding-inline:3vw;height:44px;border-top:1px solid rgba(255,255,255,.12)}
+  .mainnav{order:3;width:106.38%;margin-inline:-3.19%;padding-inline:3.19%;height:44px;border-top:1px solid rgba(255,255,255,.12)}
   .mainnav a,.mainnav button{padding:0 10px;font-size:13px}
-  .scene{width:62%;opacity:.55}
+  .scene{width:590px;opacity:.58;mask-image:linear-gradient(to right,transparent 32%,#000 82%)}
 }
 @media(max-width:640px){
   .wrap{width:94%}
@@ -114,7 +114,7 @@ option{color:var(--ink);background:#fff}
   .top .btn,.top .select,.top .square{height:33px;font-size:12.5px}
   .hero>.wrap{padding-block:15px 14px}
   .hero h1{font-size:27px}
-  .scene{width:56%;opacity:.35}
+  .scene{width:600px;right:-68px;opacity:.65;mask-image:linear-gradient(to right,transparent 59%,#000 87%)}
   .pad{padding:15px}
   .metadata{gap:5px}
   .meta-pill{font-size:11.5px;padding:3px 8px}
@@ -175,7 +175,7 @@ select.ctrl:hover{border-color:#9bb0a5;background:var(--surface-alt)}
 .ring{position:relative;display:grid;place-items:center;width:100%;max-width:210px;margin:auto;aspect-ratio:1}
 .ring svg{transform:rotate(-90deg);width:100%}
 .ring .middle{position:absolute;text-align:center;pointer-events:none;max-width:65%;font-size:12px;color:var(--muted)}
-.middle strong{font:400 clamp(20px,1.9vw,28px) var(--serif);letter-spacing:-.03em;color:var(--ink);display:block}
+.middle strong{font:400 clamp(19px,1.8vw,27px) var(--serif);letter-spacing:-.03em;color:var(--ink);display:block}
 .dist{display:grid;gap:4px}
 .dist button{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:13px;padding:7px 9px;border-radius:9px;gap:8px;transition:background .15s}
 .dist button:hover,.dist button.sel{background:var(--green-soft);color:var(--forest)}
@@ -192,6 +192,7 @@ select.ctrl:hover{border-color:#9bb0a5;background:var(--surface-alt)}
 .roadmap{display:flex;gap:8px;flex-wrap:wrap}
 .stat:hover{border-color:var(--accent)}
 .stat .track{height:6px;margin:6px 0 2px}
+
 .meter-row .row{flex-wrap:wrap;gap:4px 12px}
 .meter-row .row>b{white-space:nowrap}
 .phase-card{flex:1 1 130px;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);border-top:3.5px solid var(--p-accent,var(--green));background:var(--p-bg,#fff);text-align:left;transition:transform .12s,box-shadow .15s}
@@ -278,6 +279,12 @@ dialog::backdrop{background:rgba(12,33,29,.45);backdrop-filter:blur(2px)}
   .dlg-body{padding:14px;grid-template-columns:minmax(0,1fr)}
   .fields label,.fields :is(input,select,textarea){min-width:0}
   .dlg-body .row{flex-wrap:wrap}
+}
+@media(max-width:540px){
+  .legend{gap:4px}
+  .legend button{flex:1 0 auto;justify-content:center;gap:4px;font-size:11.5px;padding:6px 4px}
+  .legend .dot{width:7px;height:7px}
+  .dist button{padding-inline:4px}
 }
 @media(max-width:460px){
   .stats{gap:9px}
@@ -370,7 +377,8 @@ function revealTab(){
   const item=active.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
   if(item.left<bounds.left+4||item.right>bounds.right-4)nav.scrollLeft+=item.left-bounds.left+(item.width-bounds.width)/2;
 }
-window.addEventListener('resize',revealTab);
+if('ResizeObserver' in window)new ResizeObserver(revealTab).observe(document.getElementById('nav'));
+else window.addEventListener('resize',revealTab);
 
 function landscape(elId){
   let seed=3,rand=()=>((seed=seed*16807%2147483647)/2147483647);
@@ -425,7 +433,7 @@ cap=(a,b='',c='')=>`<div class="cap"><div><h2>${a}</h2>${b?`<p>${b}</p>`:''}</di
 table=(head,rows,cls='')=>`<div class="scroll"><table class="${cls}"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`,
 switcher=(a,i,id)=>`<div class="switch">${a.map((s,j)=>act(id,s,j,i===j?'active':'')).join('')}</div>`,
 link=(id,t)=>`<a class="link" href="#handbook/${id}">${t} ↗</a>`,
-meter=(t,n,d,i)=>`<div class="meter-row"><div class="row between"><span>${t}</span><b>${fmt(n)} / ${fmt(d)} <small>(${percent(n,d)}%)</small></b></div><div class="meter"><div style="background:${palette[i]};width:${Math.min(n/d*100,100)}%"></div></div></div>`,
+meter=(t,n,d,i)=>`<div class="meter-row"><div class="row between"><span>${t}</span><b>${fmt(n)} / ${fmt(d)} <small>(${percent(n,d)}%)</small></b></div><div class="meter"><div style="background:${palette[i]};width:${Math.min(n/d*100,100)}%;min-width:${n>0?2:0}px"></div></div></div>`,
 detail=(badgeTxt,t,p,more='')=>`<div class="detail"><div class="num-badge">${badgeTxt}</div><div><b>${t}</b><p>${p}</p></div>${more}</div>`;
 
 let current='dashboard',unit=2,filter=subjects.map(()=>true),period=0,curve=0,phase=0,selected=-1,noticeTimer,entries=[],key='studyroom-ca-2027-v1',writable=true;
@@ -436,7 +444,12 @@ try{entries=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(entrie
 // practice, an empty row is Saturday, and S4 is always a shared review.
 const lectureSlots=["001","","114","001","442","001","224","001","","224","001","224","001","224","001","","114","001","442","001","224","001","","224","001","224","001","442","001","","224","001","114","001","224","001","","114","001","11-","001","224","001","","442","001","114","001","224","001","","224","001","224","001","4-2","001","","224","001","114","001","4-2","001","","224","001","224","001","224","001","","224","001","114","001","4-1","001","","224","4-1","224","114","224","331","","442","113","224","3-1","442","331","","224","113","224","331","4-2","113","","114","331","224","113","4-2","331","","224","113","4-2","331","224","331","","224","331","4-2","113","224","331","","224","3-1","442","331","224","113","","114","331","224","113","4-2","331","","224","113","224","331","4-2","331","","224","113","4-2","334","224","332","","4-2","334","224","332","4-2","334","","224","332","442","4-3","224","332","","4-2","334","224","332","442","334","","224","332","4-2","33-"];
 const gridKey='studyroom-ca27-grid-jun27',studyDays=sum(days),sessionCount=studyDays*4;
-const percent=(n,d)=>n>=d?100:Math.min(99,Math.round(n*100/d));
+function percent(n,d){
+  if(n<=0)return 0;
+  if(n>=d)return 100;
+  const pct=Math.round(1000*n/d)/10;
+  return pct===0?'&lt;0.1':Math.min(99.9,pct);
+}
 function getGridStats(){
   const stats={sessions:0,days:0,watched:subjects.map(()=>0),next:-1,readable:true};
   let checked={};
@@ -475,7 +488,7 @@ function kpiCard(ic,title,n,target,source,colorIdx,href){
   return `<a class="stat" href="${href}" style="--accent:${palette[colorIdx]};--bg:${soft[colorIdx]};--c:${tone[colorIdx]}">
     <div class="stat-top"><b>${title}</b><span class="stamp">${icon(ic)}</span></div>
     <div class="number">${fmt(n)} <small> / ${fmt(target)}</small></div>
-    <div class="track"><span style="width:${Math.min(100,n*100/target)}%"></span></div>
+    <div class="track"><span style="width:${Math.min(100,n*100/target)}%;min-width:${n>0?2:0}px"></span></div>
     <div class="stat-sub"><span>${source}</span><strong>${pct}%</strong></div>
   </a>`;
 }
@@ -539,16 +552,16 @@ function donut(){
   let rings=a.map((v,i)=>{
     if(!v)return '';
     let l=v/total*c,seg=l,start=n;n+=l;
-    return `<circle ${mark(`${items[i]} · ${fmt(v)} h · ${fmt(v*100/total,1)}%`,'slice',i)} cx="105" cy="105" r="82" fill="none" stroke="${allocColors[i]}" stroke-width="30" stroke-dasharray="${seg} ${Math.max(0,c-seg)}" stroke-dashoffset="${-start}" />`;
+    return `<circle ${mark(`${items[i]} · ${fmt(v)} h · ${fmt(v*100/total,2)}%`,'slice',i)} cx="105" cy="105" r="82" fill="none" stroke="${allocColors[i]}" stroke-width="30" stroke-dasharray="${seg} ${Math.max(0,c-seg)}" stroke-dashoffset="${-start}" />`;
   }).join('');
-  $('#allocation').innerHTML=`<div class="piegrid"><div class="ring"><svg viewBox="0 0 210 210" role="group" aria-label="Study time breakdown">${rings}</svg><div class="middle"></div></div><div class="dist">${a.map((v,i)=>v?act('slice',`<span class="key">${dot(i,allocColors)}${items[i]}</span><span class="nums"><b>${fmt(v,1)}h</b><small>${fmt(v*100/total,1)}%</small></span>`,i):'').join('')}</div></div>
+  $('#allocation').innerHTML=`<div class="piegrid"><div class="ring"><svg viewBox="0 0 210 210" role="group" aria-label="Study time breakdown">${rings}</svg><div class="middle"></div></div><div class="dist">${a.map((v,i)=>v?act('slice',`<span class="key">${dot(i,allocColors)}${items[i]}</span><span class="nums"><b>${fmt(v)}h</b><small>${fmt(v*100/total,2)}%</small></span>`,i):'').join('')}</div></div>
   <div class="foot"><span id="sliceinfo"></span>${link(9,'Full budget')}</div>`;
   slice(selected);
 }
 
 function slice(i){
   const a=period?budget[period-1]:full,n=sum(a);
-  $('.middle').innerHTML=`<strong>${fmt(i<0?n:a[i],1)}</strong>${i<0?'total hours':fmt(a[i]*100/n,1)+'% of time'}`;
+  $('.middle').innerHTML=`<strong>${fmt(i<0?n:a[i])}</strong>${i<0?'total hours':fmt(a[i]*100/n,2)+'% of time'}`;
   $('#sliceinfo').textContent=i<0?`${period?days[period-1]:149} full days · 10h 45m daily`:items[i]+' · '+fmt(a[i])+' hours';
   $$('.dist button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===i));
   $$('.ring circle').forEach(b=>b.style.opacity=i<0||+b.dataset.v===i?1:.35);

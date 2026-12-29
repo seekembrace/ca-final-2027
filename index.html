@@ -103,9 +103,9 @@ option{color:var(--ink);background:#fff}
 @media(max-width:1240px){
   :root{--top:98px}
   .topbar{flex-wrap:wrap;padding:10px 0 0;min-height:0;gap:8px}
-  .mainnav{order:3;width:calc(100% + 6vw);margin-inline:-3vw;padding-inline:3vw;height:44px;border-top:1px solid rgba(255,255,255,.12)}
+  .mainnav{order:3;width:106.38%;margin-inline:-3.19%;padding-inline:3.19%;height:44px;border-top:1px solid rgba(255,255,255,.12)}
   .mainnav a,.mainnav button{padding:0 10px;font-size:13px}
-  .scene{width:62%;opacity:.55}
+  .scene{width:590px;opacity:.58;mask-image:linear-gradient(to right,transparent 32%,#000 82%)}
 }
 @media(max-width:640px){
   .wrap{width:94%}
@@ -114,7 +114,7 @@ option{color:var(--ink);background:#fff}
   .top .btn,.top .select,.top .square{height:33px;font-size:12.5px}
   .hero>.wrap{padding-block:15px 14px}
   .hero h1{font-size:27px}
-  .scene{width:56%;opacity:.35}
+  .scene{width:600px;right:-68px;opacity:.65;mask-image:linear-gradient(to right,transparent 59%,#000 87%)}
   .pad{padding:15px}
   .metadata{gap:5px}
   .meta-pill{font-size:11.5px;padding:3px 8px}
@@ -316,6 +316,7 @@ textarea{border:1px solid var(--line-strong);padding:10px 12px;width:100%;font-s
   .find{min-width:100%;width:100%}
 }
 @media(max-width:640px){
+  .hero .metadata{max-width:252px}
   .tool>.tabs{width:100%;display:grid;grid-template-columns:repeat(6,1fr)}
   .tool>.tabs button{min-width:0;padding:6px 2px;font-size:12px}
   .dcontent .row.between{flex-wrap:wrap}
@@ -345,6 +346,12 @@ textarea{border:1px solid var(--line-strong);padding:10px 12px;width:100%;font-s
   .matrix.metric0 .link,.matrix.metric0 .btn{font-size:12px}
   .matrix.metric0 th.total{font-size:11px}
   .road .name small{display:none}.bar button{font-size:10px}
+}
+@media(max-width:370px){
+  .plan .mobile em{font-size:11px}
+  .upnext .btn .ico{display:none}
+  .upnext span{font-size:11.5px}
+  .totbtn span{font-size:11px}
 }
 @page{size:landscape;margin:8mm}
 @media print{
@@ -393,7 +400,8 @@ function revealTab(){
   const item=active.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
   if(item.left<bounds.left+4||item.right>bounds.right-4)nav.scrollLeft+=item.left-bounds.left+(item.width-bounds.width)/2;
 }
-window.addEventListener('resize',revealTab);
+if('ResizeObserver' in window)new ResizeObserver(revealTab).observe(document.getElementById('nav'));
+else window.addEventListener('resize',revealTab);
 
 function landscape(elId){
   let seed=3,rand=()=>((seed=seed*16807%2147483647)/2147483647);
